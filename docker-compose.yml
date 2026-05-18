@@ -1,0 +1,16 @@
+services:
+  log-summarizer:
+    build: .
+    ports:
+      - "8081:8081"
+    environment:
+      # Pass your Gemini API key as an environment variable.
+      # Never commit this value — use a .env file or secrets manager.
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped

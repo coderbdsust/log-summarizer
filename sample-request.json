@@ -1,0 +1,56 @@
+{
+  "logs": [
+    {
+      "timestamp": "2025-10-15T09:59:55Z",
+      "level": "INFO",
+      "service": "payment-service",
+      "message": "Processing payment for order #8821"
+    },
+    {
+      "timestamp": "2025-10-15T10:00:01Z",
+      "level": "ERROR",
+      "service": "payment-service",
+      "message": "Database connection timed out after 3001ms",
+      "traceId": "abc-123"
+    },
+    {
+      "timestamp": "2025-10-15T10:00:02Z",
+      "level": "ERROR",
+      "service": "payment-service",
+      "message": "Database connection timed out after 3001ms",
+      "traceId": "abc-124"
+    },
+    {
+      "timestamp": "2025-10-15T10:00:03Z",
+      "level": "ERROR",
+      "service": "payment-service",
+      "message": "Failed to process payment due to upstream service unavailability",
+      "traceId": "abc-123"
+    },
+    {
+      "timestamp": "2025-10-15T10:00:04Z",
+      "level": "ERROR",
+      "service": "auth-service",
+      "message": "Failed to validate user session: downstream service unreachable",
+      "traceId": "def-456"
+    },
+    {
+      "timestamp": "2025-10-15T10:00:05Z",
+      "level": "WARN",
+      "service": "api-gateway",
+      "message": "Retry attempt 2/3 for payment-service endpoint /charge"
+    },
+    {
+      "timestamp": "2025-10-15T10:00:08Z",
+      "level": "ERROR",
+      "service": "api-gateway",
+      "message": "Circuit breaker opened for payment-service after 5 consecutive failures"
+    },
+    {
+      "timestamp": "2025-10-15T10:00:10Z",
+      "level": "ERROR",
+      "service": "payment-service",
+      "message": "Database connection pool exhausted: all 20 connections in use"
+    }
+  ]
+}

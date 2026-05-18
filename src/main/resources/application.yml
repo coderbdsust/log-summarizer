@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: log-summarizer
+
+server:
+  port: 8081
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY:AIzaSyBvyIjdDGaAUs7rYI10IhUwrQTyvot3M4c}
+    url: https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent
+    timeout-seconds: 30
+    max-output-tokens: 2048
+    temperature: 0.2   # Low temperature for deterministic, factual analysis
+
+logging:
+  level:
+    com.inovace.logsummarizer: DEBUG
+    org.springframework.web: INFO
+
